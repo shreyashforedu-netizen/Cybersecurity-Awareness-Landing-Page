@@ -5,7 +5,7 @@ A modern, responsive frontend web project designed to educate users about common
 This project was built to demonstrate proficiency in UI/UX design, responsive layouts, clean code structure, and frontend interactivity.
 
 ##  Live Demo
-**[Click here to view the live website](Insert your Netlify/Vercel link here)**
+**[Click here to view the live website](https://resonant-starlight-0434e1.netlify.app/)**
 
 ##  Key Features & Functionality
 

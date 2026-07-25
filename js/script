@@ -1,0 +1,365 @@
+
+'use strict';
+
+/* ── 1. Theme Toggle ─────────────────────────────────────── */
+const themeToggleBtn = document.getElementById('theme-toggle');
+const htmlEl = document.documentElement;
+
+const THEME_KEY = 'cyberSec_theme';
+const ICONS = { dark: '🌙', light: '☀️' };
+
+function applyTheme(theme) {
+  htmlEl.setAttribute('data-theme', theme);
+  themeToggleBtn.textContent = ICONS[theme === 'light' ? 'dark' : 'light'];
+  localStorage.setItem(THEME_KEY, theme);
+}
+
+// Init theme from storage or system preference
+const saved = localStorage.getItem(THEME_KEY);
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+themeToggleBtn.addEventListener('click', () => {
+  const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+});
+
+/* ── 2. Navbar — Scroll effect & Hamburger ───────────────── */
+const navbar      = document.getElementById('navbar');
+const hamburger   = document.getElementById('nav-hamburger');
+const navDrawer   = document.getElementById('nav-drawer');
+
+// Scroll shadow
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// Mobile drawer toggle
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  navDrawer.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open);
+});
+
+// Close drawer on link click
+navDrawer.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    navDrawer.classList.remove('open');
+  })
+);
+
+/* ── 3. Smooth active link highlighting ─────────────────── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-links a, #nav-drawer a');
+
+const highlightNav = () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY + 120 >= sec.offsetTop) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+  });
+};
+window.addEventListener('scroll', highlightNav, { passive: true });
+
+/* ── 4. Intersection Observer — Reveal Animations ───────── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in-view');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ── 5. Animated Counter (Hero stats) ───────────────────── */
+function animateCounter(el, target, suffix = '', duration = 1500) {
+  let start = null;
+  const startVal = 0;
+  const step = (timestamp) => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
+    el.textContent = Math.floor(startVal + eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const counterEls = document.querySelectorAll('[data-count]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el     = entry.target;
+      const target = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      animateCounter(el, target, suffix);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counterEls.forEach(el => counterObserver.observe(el));
+
+/* ── 6. Myth Cards — Click to flip (touch support) ──────── */
+document.querySelectorAll('.myth-card').forEach(card => {
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+  });
+  // Keyboard support
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      card.classList.toggle('flipped');
+    }
+  });
+});
+
+/* ── 7. Quiz Engine ──────────────────────────────────────── */
+const QUIZ_DATA = [
+  {
+    q: 'What does "phishing" refer to in cybersecurity?',
+    options: [
+      'A form of outdoor recreational activity',
+      'Fraudulent attempts to steal sensitive information via fake messages',
+      'A type of network firewall configuration',
+      'Encrypting data for secure transmission'
+    ],
+    correct: 1,
+    explanation: '🎯 Correct! Phishing is a social engineering attack where criminals impersonate legitimate entities (banks, services) to trick users into revealing passwords, credit card numbers, or other sensitive data.'
+  },
+  {
+    q: 'Which of the following is the STRONGEST password?',
+    options: [
+      'password123',
+      'John1990!',
+      'Tr0ub4dor&3!',
+      'qwerty'
+    ],
+    correct: 2,
+    explanation: '🔐 Correct! Strong passwords combine uppercase, lowercase, numbers, and symbols—and avoid dictionary words or personal info. "Tr0ub4dor&3!" has high entropy and unpredictability.'
+  },
+  {
+    q: 'What does HTTPS indicate about a website?',
+    options: [
+      'The site is completely virus-free',
+      'The site is owned by a government entity',
+      'Data between your browser and the server is encrypted',
+      'The site has been verified as legitimate by Google'
+    ],
+    correct: 2,
+    explanation: '🔒 Correct! HTTPS (HyperText Transfer Protocol Secure) means communication is encrypted via TLS. However, it does NOT guarantee the site is safe or legitimate—phishing sites can also use HTTPS.'
+  },
+  {
+    q: 'What is two-factor authentication (2FA)?',
+    options: [
+      'Using two different passwords for one account',
+      'A login method requiring two forms of identity verification',
+      'Logging in from two different devices simultaneously',
+      'A type of encryption algorithm'
+    ],
+    correct: 1,
+    explanation: '✅ Correct! 2FA adds a second verification step (e.g., SMS code, authenticator app, biometric) beyond your password, making accounts dramatically harder to compromise even if your password leaks.'
+  },
+  {
+    q: 'Which action is SAFEST when using public Wi-Fi?',
+    options: [
+      'Checking your online bank account quickly',
+      'Connecting without a VPN if the network is named "Cafe_Free_WiFi"',
+      'Using a VPN and avoiding sensitive transactions',
+      'Disabling your firewall to improve connection speed'
+    ],
+    correct: 2,
+    explanation: '🛡️ Correct! Public Wi-Fi networks are untrusted. Always use a VPN to encrypt your traffic, and avoid logging into banking or sensitive accounts. Attackers can perform man-in-the-middle attacks on open networks.'
+  },
+  {
+    q: 'What is ransomware?',
+    options: [
+      'Software that speeds up your internet connection',
+      'Malware that encrypts your files and demands payment to restore access',
+      'A tool for recovering deleted files',
+      'A type of anti-virus program'
+    ],
+    correct: 1,
+    explanation: '💀 Correct! Ransomware is malicious software that encrypts victim files, then demands cryptocurrency payment for the decryption key. Regular offline backups are the best defense.'
+  },
+  {
+    q: 'What is a "zero-day" vulnerability?',
+    options: [
+      'A bug that has been patched within 24 hours of discovery',
+      'A security flaw that has existed for zero days',
+      'An unknown exploit with no available patch yet',
+      'A vulnerability in systems with zero users'
+    ],
+    correct: 2,
+    explanation: '⚠️ Correct! Zero-day vulnerabilities are flaws unknown to the software vendor, meaning no patch exists. Attackers exploit these before developers can fix them, making them extremely dangerous.'
+  },
+  {
+    q: 'Which is the safest way to store passwords?',
+    options: [
+      'Write them in a physical notebook hidden under your desk',
+      'Use the same strong password for all accounts',
+      'Save them in a browser that auto-fills',
+      'Use a reputable password manager with a strong master password'
+    ],
+    correct: 3,
+    explanation: '🔑 Correct! A password manager (like Bitwarden, 1Password) generates and stores unique, complex passwords for every site. You only need to remember one strong master password.'
+  }
+];
+
+let currentQ   = 0;
+let score       = 0;
+let answered    = false;
+
+const questionEl   = document.getElementById('quiz-question');
+const optionsEl    = document.getElementById('quiz-options');
+const feedbackEl   = document.getElementById('quiz-feedback');
+const nextBtn      = document.getElementById('quiz-next');
+const counterEl    = document.getElementById('quiz-counter');
+const scoreEl      = document.getElementById('quiz-score-val');
+const progressFill = document.getElementById('quiz-progress-fill');
+const quizCard     = document.getElementById('quiz-card-content');
+const resultScreen = document.getElementById('quiz-result');
+const resultNum    = document.getElementById('result-score-num');
+const resultTitle  = document.getElementById('result-title');
+const resultSub    = document.getElementById('result-subtitle');
+const restartBtn   = document.getElementById('quiz-restart');
+
+function renderQuestion() {
+  const data = QUIZ_DATA[currentQ];
+  answered = false;
+
+  counterEl.textContent = `Question ${currentQ + 1} / ${QUIZ_DATA.length}`;
+  progressFill.style.width = `${(currentQ / QUIZ_DATA.length) * 100}%`;
+  questionEl.textContent = data.q;
+
+  feedbackEl.className = 'quiz-feedback';
+  feedbackEl.textContent = '';
+
+  optionsEl.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  data.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.innerHTML = `<span class="option-letter">${letters[i]}</span>${opt}`;
+    btn.dataset.index = i;
+    btn.addEventListener('click', () => selectOption(i, btn));
+    optionsEl.appendChild(btn);
+  });
+
+  nextBtn.textContent = currentQ < QUIZ_DATA.length - 1 ? 'Next Question →' : 'See Results';
+  nextBtn.disabled = true;
+}
+
+function selectOption(index, clickedBtn) {
+  if (answered) return;
+  answered = true;
+
+  const data = QUIZ_DATA[currentQ];
+  const allBtns = optionsEl.querySelectorAll('.quiz-option');
+
+  allBtns.forEach(b => b.disabled = true);
+
+  if (index === data.correct) {
+    score++;
+    clickedBtn.classList.add('correct');
+    feedbackEl.className = 'quiz-feedback correct show';
+    feedbackEl.textContent = data.explanation;
+    scoreEl.textContent = score;
+  } else {
+    clickedBtn.classList.add('wrong');
+    allBtns[data.correct].classList.add('correct');
+    feedbackEl.className = 'quiz-feedback wrong show';
+    feedbackEl.textContent = `❌ Not quite. ${data.explanation}`;
+  }
+
+  nextBtn.disabled = false;
+}
+
+nextBtn.addEventListener('click', () => {
+  currentQ++;
+  if (currentQ >= QUIZ_DATA.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+});
+
+function showResult() {
+  quizCard.style.display = 'none';
+  resultScreen.classList.add('show');
+
+  const pct = Math.round((score / QUIZ_DATA.length) * 100);
+  const deg = Math.round((pct / 100) * 360);
+
+  resultNum.textContent = `${score}/${QUIZ_DATA.length}`;
+  const ring = document.getElementById('result-score-ring');
+  ring.style.setProperty('--score-deg', `${deg}deg`);
+
+  if (pct >= 80) {
+    resultTitle.textContent = '🏆 Security Expert!';
+    resultSub.textContent   = 'Outstanding! You have a solid grasp of cybersecurity fundamentals. Keep your defenses sharp!';
+  } else if (pct >= 50) {
+    resultTitle.textContent = '🛡️ Getting There!';
+    resultSub.textContent   = 'Good effort! Review the sections above to strengthen your knowledge gaps.';
+  } else {
+    resultTitle.textContent = '📚 Time to Learn!';
+    resultSub.textContent   = 'Don\'t worry — cybersecurity takes time to learn. Explore the Threats and Best Practices sections above.';
+  }
+}
+
+restartBtn.addEventListener('click', () => {
+  currentQ = 0;
+  score    = 0;
+  scoreEl.textContent = 0;
+  resultScreen.classList.remove('show');
+  quizCard.style.display = '';
+  renderQuestion();
+});
+
+renderQuestion();
+
+/* ── 8. Checklist items toggle ───────────────────────────── */
+document.querySelectorAll('.checklist-item').forEach(item => {
+  item.addEventListener('click', () => item.classList.toggle('checked'));
+});
+
+/* ── 9. Back to Top button ───────────────────────────────── */
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+  backToTop.classList.toggle('visible', window.scrollY > 400);
+}, { passive: true });
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ── 10. Ticker — duplicate for seamless loop ────────────── */
+const ticker = document.querySelector('.ticker-track');
+if (ticker) {
+  ticker.innerHTML += ticker.innerHTML; // duplicate items
+}
+
+/* ── 11. Practices strength meter animate on scroll ─────── */
+const strengthFills = document.querySelectorAll('.strength-fill');
+const strengthObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const fill = entry.target;
+      const target = fill.dataset.width;
+      setTimeout(() => { fill.style.width = target; }, 200);
+      strengthObserver.unobserve(fill);
+    }
+  });
+}, { threshold: 0.5 });
+strengthFills.forEach(f => {
+  f.style.width = '0%';
+  strengthObserver.observe(f);
+});
+
+console.log('%c🛡️ CyberSec Awareness', 'color:#00d4ff;font-size:18px;font-weight:900;');
+console.log('%cStay safe. Stay informed.', 'color:#7b92b2;font-size:13px;');

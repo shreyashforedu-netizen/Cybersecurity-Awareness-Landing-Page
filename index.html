@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>CyberShield — Cybersecurity Awareness & Digital Safety</title>
+  <meta name="description" content="Learn to protect yourself online. Explore common cyber threats, myths vs facts, best practices, and test your security knowledge with our interactive quiz." />
+  <meta name="keywords" content="cybersecurity, online safety, phishing, ransomware, password security, 2FA, VPN, digital privacy" />
+  <meta name="author" content="CyberShield" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="CyberShield — Cybersecurity Awareness" />
+  <meta property="og:description" content="Stay safe online. Learn about cyber threats, best practices, and test your knowledge." />
+  <meta property="og:type" content="website" />
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Favicon (inline SVG as data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+</head>
+<body>
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  NAVIGATION                                    ║
+     ╚════════════════════════════════════════════════╝ -->
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+
+    <!-- Brand -->
+    <a href="#hero" class="nav-brand" aria-label="CyberShield home">
+      <div class="brand-icon" aria-hidden="true">🛡️</div>
+      <span>Cyber Guard</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav-links" role="list">
+      <li><a href="#threats">Threats</a></li>
+      <li><a href="#myths">Myths</a></li>
+      <li><a href="#practices">Best Practices</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <button id="theme-toggle" aria-label="Toggle dark/light theme" title="Toggle theme">🌙</button>
+      <button id="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile nav drawer -->
+<div id="nav-drawer" role="menu" aria-hidden="true">
+  <a href="#threats" role="menuitem">🦠 Threats</a>
+  <a href="#myths" role="menuitem">🃏 Myths vs Facts</a>
+  <a href="#practices" role="menuitem">🛡️ Best Practices</a>
+  <a href="#quiz" role="menuitem">🧠 Quiz</a>
+  <a href="#checklist" role="menuitem">✅ Checklist</a>
+</div>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  HERO                                          ║
+     ╚════════════════════════════════════════════════╝ -->
+<section id="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot" aria-hidden="true"></span>
+          Cybersecurity Awareness Hub
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          Your Digital<br />
+          <span class="highlight" data-text="Defense Starts">Defense Starts</span><br />
+          Here
+        </h1>
+
+        <p class="hero-desc">
+          Cyber threats evolve every second. Equip yourself with the knowledge to recognise attacks, build strong defenses, and stay safe in an increasingly hostile digital world.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#threats" class="btn btn-primary" id="hero-explore-btn">
+            🔍 Explore Threats
+          </a>
+          <a href="#quiz" class="btn btn-outline" id="hero-quiz-btn">
+            🧠 Take the Quiz
+          </a>
+        </div>
+
+        <div class="hero-stats" role="list">
+          <div class="stat" role="listitem">
+            <span class="stat-num" data-count="8" data-suffix="B+" id="stat-breaches">0</span>
+            <span class="stat-label">Records breached in 2024</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-num" data-count="4.88" data-suffix="M$" id="stat-cost">0</span>
+            <span class="stat-label">Avg. data breach cost</span>
+          </div>
+          <div class="stat" role="listitem">
+            <span class="stat-num" data-count="39" data-suffix="s" id="stat-attack">0</span>
+            <span class="stat-label">Attack every 39 seconds</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-img-wrap">
+          <img src="assets/images/hero_shield.jpg"
+               alt="Digital shield illustration representing cybersecurity"
+               width="600"
+               loading="eager" />
+          <div class="hero-pill pill-1">
+            <span class="pill-icon">✅</span>
+            <span>System Protected</span>
+            <span class="pill-dot"></span>
+          </div>
+          <div class="hero-pill pill-2">
+            <span class="pill-icon">🚨</span>
+            <span>Threat Detected</span>
+            <span class="pill-dot"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator" aria-hidden="true">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  STATS TICKER                                  ║
+     ╚════════════════════════════════════════════════╝ -->
+<div id="stats-ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="t-icon">⚡</span> <span class="t-value">Ransomware</span> attacks increased 13% in 2024</div>
+    <div class="ticker-item"><span class="t-icon">🎣</span> <span class="t-value">90%</span> of data breaches start with phishing</div>
+    <div class="ticker-item"><span class="t-icon">🔑</span> <span class="t-value">80%</span> of breaches involve weak or stolen passwords</div>
+    <div class="ticker-item"><span class="t-icon">💰</span> <span class="t-value">$8 Trillion</span> in global cybercrime costs in 2023</div>
+    <div class="ticker-item"><span class="t-icon">🤖</span> AI-powered attacks are growing <span class="t-value">exponentially</span></div>
+    <div class="ticker-item"><span class="t-icon">📱</span> Mobile malware increased <span class="t-value">51%</span> year-on-year</div>
+    <div class="ticker-item"><span class="t-icon">🌐</span> <span class="t-value">30,000</span> websites hacked every single day</div>
+    <div class="ticker-item"><span class="t-icon">🏥</span> Healthcare is the <span class="t-value">#1</span> targeted industry</div>
+  </div>
+</div>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  THREATS SECTION                               ║
+     ╚════════════════════════════════════════════════╝ -->
+<section id="threats" class="section" aria-labelledby="threats-title">
+  <div class="container">
+    <header class="section-header reveal">
+      <div class="section-label">⚠️ Know Your Enemy</div>
+      <h2 class="section-title" id="threats-title">
+        Common <span class="text-gradient">Cyber Threats</span>
+      </h2>
+      <p class="section-subtitle">
+        Understanding the attack landscape is the first step to defending against it. Here are the most prevalent threats targeting individuals and organisations today.
+      </p>
+    </header>
+
+    <div class="threats-grid">
+
+      <!-- Card 1 -->
+      <article class="threat-card reveal reveal-delay-1" data-color="cyan">
+        <div class="threat-icon-wrap" aria-hidden="true">🎣</div>
+        <span class="threat-severity severity-critical">🔴 Critical</span>
+        <h3 class="threat-title">Phishing Attacks</h3>
+        <p class="threat-desc">
+          Deceptive emails, SMS (smishing), or voice calls (vishing) that impersonate trusted entities to steal credentials, financial data, or install malware.
+        </p>
+        <div class="threat-tags">
+          <span class="tag">Social Engineering</span>
+          <span class="tag">Email</span>
+          <span class="tag">SMS</span>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="threat-card reveal reveal-delay-2" data-color="red">
+        <div class="threat-icon-wrap" aria-hidden="true">💀</div>
+        <span class="threat-severity severity-critical">🔴 Critical</span>
+        <h3 class="threat-title">Ransomware</h3>
+        <p class="threat-desc">
+          Malware that encrypts all your files and demands cryptocurrency payment—often within 72 hours—or threatens permanent deletion. Backups are your only true defense.
+        </p>
+        <div class="threat-tags">
+          <span class="tag">Malware</span>
+          <span class="tag">Encryption</span>
+          <span class="tag">Extortion</span>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="threat-card reveal reveal-delay-3" data-color="violet">
+        <div class="threat-icon-wrap" aria-hidden="true">👤</div>
+        <span class="threat-severity severity-high">🟠 High</span>
+        <h3 class="threat-title">Identity Theft</h3>
+        <p class="threat-desc">
+          Criminals steal personal information (SSN, credit cards, credentials) to impersonate you financially or access accounts. Can take years to fully resolve.
+        </p>
+        <div class="threat-tags">
+          <span class="tag">PII Theft</span>
+          <span class="tag">Fraud</span>
+          <span class="tag">Dark Web</span>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="threat-card reveal reveal-delay-4" data-color="amber">
+        <div class="threat-icon-wrap" aria-hidden="true">🕵️</div>
+        <span class="threat-severity severity-high">🟠 High</span>
+        <h3 class="threat-title">Man-in-the-Middle</h3>
+        <p class="threat-desc">
+          Attackers secretly intercept communication between two parties—especially common on public Wi-Fi—to eavesdrop, steal data, or inject malicious content.
+        </p>
+        <div class="threat-tags">
+          <span class="tag">Public Wi-Fi</span>
+          <span class="tag">Interception</span>
+          <span class="tag">Eavesdropping</span>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="threat-card reveal reveal-delay-5" data-color="green">
+        <div class="threat-icon-wrap" aria-hidden="true">🦠</div>
+        <span class="threat-severity severity-high">🟠 High</span>
+        <h3 class="threat-title">Malware & Spyware</h3>
+        <p class="threat-desc">
+          Malicious software including viruses, trojans, keyloggers, and spyware that silently infect your device to steal data, mine crypto, or create botnets.
+        </p>
+        <div class="threat-tags">
+          <span class="tag">Trojans</span>
+          <span class="tag">Keyloggers</span>
+          <span class="tag">Botnets</span>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="threat-card reveal reveal-delay-6" data-color="pink">
+        <div class="threat-icon-wrap" aria-hidden="true">💣</div>
+        <span class="threat-severity severity-medium">🔵 Medium</span>
+        <h3 class="threat-title">DDoS Attacks</h3>
+        <p class="threat-desc">
+          Distributed Denial-of-Service floods servers with massive traffic from thousands of hijacked devices (botnets), taking websites and services offline.
+        </p>
+        <div class="threat-tags">
+          <span class="tag">Traffic Flood</span>
+          <span class="tag">Botnet</span>
+          <span class="tag">Availability</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  MYTHS vs FACTS                                ║
+     ╚════════════════════════════════════════════════╝ -->
+<section id="myths" class="section" aria-labelledby="myths-title">
+  <div class="container">
+    <header class="section-header reveal">
+      <div class="section-label">🃏 Flip to Reveal</div>
+      <h2 class="section-title" id="myths-title">
+        Myth <span class="text-gradient">vs Fact</span>
+      </h2>
+      <p class="section-subtitle">
+        Hover over (or click) each card to reveal the truth behind common cybersecurity misconceptions that could be putting you at risk.
+      </p>
+    </header>
+
+    <div class="myths-grid">
+
+      <!-- Myth 1 -->
+      <div class="myth-card reveal reveal-delay-1" role="button" tabindex="0" aria-label="Flip card: Myth vs Fact">
+        <div class="myth-card-inner">
+          <div class="myth-front">
+            <span class="myth-label">😈 Myth</span>
+            <p class="myth-text">"I'm too small/unimportant to be targeted by hackers."</p>
+            <div class="flip-hint">🖱️ Hover to see the fact</div>
+          </div>
+          <div class="myth-back">
+            <span class="myth-label">✅ Fact</span>
+            <p class="myth-text">Automated bots scan the entire internet constantly, attacking any vulnerable system regardless of size. Small targets are often easier—they have fewer defenses.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Myth 2 -->
+      <div class="myth-card reveal reveal-delay-2" role="button" tabindex="0" aria-label="Flip card: Myth vs Fact">
+        <div class="myth-card-inner">
+          <div class="myth-front">
+            <span class="myth-label">😈 Myth</span>
+            <p class="myth-text">"Having antivirus software makes me fully protected."</p>
+            <div class="flip-hint">🖱️ Hover to see the fact</div>
+          </div>
+          <div class="myth-back">
+            <span class="myth-label">✅ Fact</span>
+            <p class="myth-text">Antivirus is just one layer. Zero-day threats, social engineering, and fileless malware can bypass it. True security requires multiple overlapping defenses.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Myth 3 -->
+      <div class="myth-card reveal reveal-delay-3" role="button" tabindex="0" aria-label="Flip card: Myth vs Fact">
+        <div class="myth-card-inner">
+          <div class="myth-front">
+            <span class="myth-label">😈 Myth</span>
+            <p class="myth-text">"I can spot a phishing email because they always look fake."</p>
+            <div class="flip-hint">🖱️ Hover to see the fact</div>
+          </div>
+          <div class="myth-back">
+            <span class="myth-label">✅ Fact</span>
+            <p class="myth-text">Modern phishing emails are near-perfect replicas of legitimate communications. Spear-phishing targets you personally using your real name, company, and context.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Myth 4 -->
+      <div class="myth-card reveal reveal-delay-4" role="button" tabindex="0" aria-label="Flip card: Myth vs Fact">
+        <div class="myth-card-inner">
+          <div class="myth-front">
+            <span class="myth-label">😈 Myth</span>
+            <p class="myth-text">"Mac and Linux users don't get viruses."</p>
+            <div class="flip-hint">🖱️ Hover to see the fact</div>
+          </div>
+          <div class="myth-back">
+            <span class="myth-label">✅ Fact</span>
+            <p class="myth-text">As Mac and Linux gained market share, so did attacks. Mac malware incidents rose 400% in recent years. No OS is immune—good habits matter on every platform.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Myth 5 -->
+      <div class="myth-card reveal reveal-delay-5" role="button" tabindex="0" aria-label="Flip card: Myth vs Fact">
+        <div class="myth-card-inner">
+          <div class="myth-front">
+            <span class="myth-label">😈 Myth</span>
+            <p class="myth-text">"A strong password is enough to keep my accounts safe."</p>
+            <div class="flip-hint">🖱️ Hover to see the fact</div>
+          </div>
+          <div class="myth-back">
+            <span class="myth-label">✅ Fact</span>
+            <p class="myth-text">Passwords can be leaked in data breaches through no fault of your own. Always enable 2FA so that a leaked password alone cannot grant access to your account.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Myth 6 -->
+      <div class="myth-card reveal reveal-delay-6" role="button" tabindex="0" aria-label="Flip card: Myth vs Fact">
+        <div class="myth-card-inner">
+          <div class="myth-front">
+            <span class="myth-label">😈 Myth</span>
+            <p class="myth-text">"HTTPS means a website is safe and legitimate."</p>
+            <div class="flip-hint">🖱️ Hover to see the fact</div>
+          </div>
+          <div class="myth-back">
+            <span class="myth-label">✅ Fact</span>
+            <p class="myth-text">HTTPS only means the connection is encrypted—not that the site is safe. Over 80% of phishing sites now use HTTPS. Always verify the URL carefully.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  BEST PRACTICES                                ║
+     ╚════════════════════════════════════════════════╝ -->
+<section id="practices" class="section" aria-labelledby="practices-title">
+  <div class="container">
+
+    <div class="practices-layout">
+
+      <!-- Sticky Left Card -->
+      <div class="practices-sticky reveal">
+        <div class="section-label" style="margin-bottom:1rem">🛡️ Security Hygiene</div>
+        <h2 class="section-title" id="practices-title">
+          Best <span class="text-gradient">Practices</span>
+        </h2>
+        <p class="section-subtitle" style="margin-bottom:2rem">
+          Adopt these habits to dramatically reduce your attack surface. Even implementing three or four will protect you from the vast majority of common attacks.
+        </p>
+
+        <div class="practices-card">
+          <div class="strength-meter" style="padding-top:1.5rem">
+            <div class="strength-label"><span>Overall Security Score</span><span style="color:var(--clr-accent)">85% ▲</span></div>
+            <div class="strength-bar"><div class="strength-fill" data-width="85%" style="width:0%"></div></div>
+          </div>
+          <div class="strength-meter">
+            <div class="strength-label"><span>Password Strength</span><span>Strong ✅</span></div>
+            <div class="strength-bar"><div class="strength-fill" data-width="92%" style="width:0%;background:var(--clr-accent-3)"></div></div>
+          </div>
+          <div class="strength-meter">
+            <div class="strength-label"><span>2FA Adoption</span><span>Enabled ✅</span></div>
+            <div class="strength-bar"><div class="strength-fill" data-width="100%" style="width:0%;background:var(--clr-accent)"></div></div>
+          </div>
+          <div class="strength-meter" style="padding-bottom:1.5rem">
+            <div class="strength-label"><span>Software Updates</span><span style="color:var(--clr-warn)">Pending ⚠️</span></div>
+            <div class="strength-bar"><div class="strength-fill" data-width="45%" style="width:0%;background:var(--clr-warn)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Practices list -->
+      <div class="practices-list">
+
+        <article class="practice-item reveal reveal-delay-1">
+          <div class="practice-icon" aria-hidden="true">🔑</div>
+          <div class="practice-body">
+            <div class="practice-title">Use a Password Manager</div>
+            <p class="practice-desc">Generate and store unique, complex passwords for every account. Never reuse passwords—a single breach can compromise all your accounts if you do.</p>
+          </div>
+          <span class="practice-badge">Critical</span>
+        </article>
+
+        <article class="practice-item reveal reveal-delay-2">
+          <div class="practice-icon" aria-hidden="true">📱</div>
+          <div class="practice-body">
+            <div class="practice-title">Enable Two-Factor Authentication</div>
+            <p class="practice-desc">Add a second verification layer (authenticator app, hardware key) on every account that supports it, especially email, banking, and social media.</p>
+          </div>
+          <span class="practice-badge">Critical</span>
+        </article>
+
+        <article class="practice-item reveal reveal-delay-3">
+          <div class="practice-icon" aria-hidden="true">🔄</div>
+          <div class="practice-body">
+            <div class="practice-title">Keep Software Updated</div>
+            <p class="practice-desc">Enable automatic updates for your OS, browser, and apps. Patches close vulnerabilities that attackers actively exploit—delay is dangerous.</p>
+          </div>
+          <span class="practice-badge">High</span>
+        </article>
+
+        <article class="practice-item reveal reveal-delay-4">
+          <div class="practice-icon" aria-hidden="true">💾</div>
+          <div class="practice-body">
+            <div class="practice-title">Maintain Regular Backups (3-2-1 Rule)</div>
+            <p class="practice-desc">Keep 3 copies of data, on 2 different media, with 1 stored offline. This is your ultimate protection against ransomware and hardware failure.</p>
+          </div>
+          <span class="practice-badge">High</span>
+        </article>
+
+        <article class="practice-item reveal reveal-delay-5">
+          <div class="practice-icon" aria-hidden="true">🌐</div>
+          <div class="practice-body">
+            <div class="practice-title">Use a VPN on Public Networks</div>
+            <p class="practice-desc">A reputable VPN encrypts your traffic on untrusted Wi-Fi, preventing eavesdropping and man-in-the-middle attacks at coffee shops, airports, and hotels.</p>
+          </div>
+          <span class="practice-badge">Recommended</span>
+        </article>
+
+        <article class="practice-item reveal reveal-delay-6">
+          <div class="practice-icon" aria-hidden="true">🧠</div>
+          <div class="practice-body">
+            <div class="practice-title">Verify Before You Click</div>
+            <p class="practice-desc">Hover over links to preview URLs. Verify sender email addresses carefully. Call companies directly to confirm unusual requests. When in doubt—don't click.</p>
+          </div>
+          <span class="practice-badge">Recommended</span>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  QUIZ SECTION                                  ║
+     ╚════════════════════════════════════════════════╝ -->
+<section id="quiz" class="section" aria-labelledby="quiz-title">
+  <div class="container">
+    <header class="section-header reveal">
+      <div class="section-label">🧠 Test Yourself</div>
+      <h2 class="section-title" id="quiz-title">
+        Security <span class="text-gradient">Knowledge Quiz</span>
+      </h2>
+      <p class="section-subtitle">
+        8 questions covering real-world cybersecurity scenarios. How security-savvy are you?
+      </p>
+    </header>
+
+    <div class="quiz-container reveal">
+      <div class="quiz-card">
+
+        <!-- Active quiz content -->
+        <div id="quiz-card-content">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+          </div>
+
+          <div class="quiz-meta">
+            <span class="quiz-counter" id="quiz-counter">Question 1 / 8</span>
+            <span class="quiz-score">
+              ✅ Score: <strong id="quiz-score-val">0</strong>
+            </span>
+          </div>
+
+          <p class="quiz-question" id="quiz-question"></p>
+
+          <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="quiz-question"></div>
+
+          <div class="quiz-feedback" id="quiz-feedback" role="alert"></div>
+
+          <div class="quiz-actions">
+            <button class="btn btn-primary" id="quiz-next" disabled>Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Result screen -->
+        <div class="quiz-result" id="quiz-result" role="status">
+          <div class="result-score-ring" id="result-score-ring">
+            <span class="result-score-num" id="result-score-num">0/8</span>
+          </div>
+          <h3 class="result-title" id="result-title">Results</h3>
+          <p class="result-subtitle" id="result-subtitle"></p>
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-primary" id="quiz-restart">🔄 Try Again</button>
+            <a href="#checklist" class="btn btn-outline">✅ See Checklist</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  SECURITY CHECKLIST                            ║
+     ╚════════════════════════════════════════════════╝ -->
+<section id="checklist" class="section" aria-labelledby="checklist-title">
+  <div class="container">
+    <header class="section-header reveal">
+      <div class="section-label">✅ Action Items</div>
+      <h2 class="section-title" id="checklist-title">
+        Your Security <span class="text-gradient">Checklist</span>
+      </h2>
+      <p class="section-subtitle">
+        Click each item to mark it complete. Work through these to dramatically improve your digital safety posture today.
+      </p>
+    </header>
+
+    <div class="checklist-grid">
+
+      <!-- Passwords -->
+      <div class="checklist-card reveal reveal-delay-1">
+        <div class="checklist-header">
+          <div class="checklist-icon" aria-hidden="true">🔑</div>
+          <h3 class="checklist-title">Passwords</h3>
+        </div>
+        <ul class="checklist-items" role="list">
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Install a password manager (Bitwarden, 1Password)</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Create unique passwords for all accounts</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Change default router/device passwords</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Check haveibeenpwned.com for leaked accounts</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Authentication -->
+      <div class="checklist-card reveal reveal-delay-2">
+        <div class="checklist-header">
+          <div class="checklist-icon" aria-hidden="true">📱</div>
+          <h3 class="checklist-title">Authentication</h3>
+        </div>
+        <ul class="checklist-items" role="list">
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Enable 2FA on email accounts</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Enable 2FA on banking & finance apps</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Enable 2FA on social media accounts</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Use an authenticator app (not SMS if possible)</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Devices -->
+      <div class="checklist-card reveal reveal-delay-3">
+        <div class="checklist-header">
+          <div class="checklist-icon" aria-hidden="true">💻</div>
+          <h3 class="checklist-title">Devices & Software</h3>
+        </div>
+        <ul class="checklist-items" role="list">
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Enable automatic OS updates</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Keep browser and extensions updated</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Enable full-disk encryption (BitLocker/FileVault)</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Enable device screen lock with strong PIN/biometric</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Backups -->
+      <div class="checklist-card reveal reveal-delay-4">
+        <div class="checklist-header">
+          <div class="checklist-icon" aria-hidden="true">💾</div>
+          <h3 class="checklist-title">Backups</h3>
+        </div>
+        <ul class="checklist-items" role="list">
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Set up automated cloud backup</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Create offline backup on external drive</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Test restore from backup quarterly</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Keep one backup completely offline (3-2-1 rule)</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Privacy -->
+      <div class="checklist-card reveal reveal-delay-5">
+        <div class="checklist-header">
+          <div class="checklist-icon" aria-hidden="true">🔒</div>
+          <h3 class="checklist-title">Privacy</h3>
+        </div>
+        <ul class="checklist-items" role="list">
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Review app permissions on your phone</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Audit social media privacy settings</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Use a privacy-focused browser (Firefox, Brave)</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Delete unused accounts and apps</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Network -->
+      <div class="checklist-card reveal reveal-delay-6">
+        <div class="checklist-header">
+          <div class="checklist-icon" aria-hidden="true">🌐</div>
+          <h3 class="checklist-title">Network Security</h3>
+        </div>
+        <ul class="checklist-items" role="list">
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Use WPA3 or WPA2 on your home Wi-Fi</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Install a reputable VPN for public Wi-Fi</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Enable firewall on all devices</span>
+          </li>
+          <li class="checklist-item" role="listitem" tabindex="0">
+            <span class="cb" aria-hidden="true">✓</span>
+            <span>Use DNS-over-HTTPS (1.1.1.1 or 8.8.8.8)</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  CTA BANNER                                    ║
+     ╚════════════════════════════════════════════════╝ -->
+<section id="cta-banner" class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="section-label reveal">🚀 Stay Protected</div>
+      <h2 class="section-title reveal" id="cta-title">
+        Your Digital Safety<br />
+        <span class="text-gradient">Starts With Awareness</span>
+      </h2>
+      <p class="section-subtitle reveal">
+        The most sophisticated security tools mean nothing without informed users. Share this knowledge with friends, family, and colleagues — because every link in the chain matters.
+      </p>
+
+      <div class="cta-badges reveal">
+        <div class="cta-badge"><span class="icon">🆓</span> 100% Free Resource</div>
+        <div class="cta-badge"><span class="icon">📖</span> Evidence-Based</div>
+        <div class="cta-badge"><span class="icon">🔄</span> Regularly Updated</div>
+        <div class="cta-badge"><span class="icon">📱</span> Mobile Friendly</div>
+      </div>
+
+      <div class="cta-btns reveal">
+        <a href="#quiz" class="btn btn-primary" id="cta-quiz-btn">🧠 Retake the Quiz</a>
+        <a href="#threats" class="btn btn-outline" id="cta-threats-btn">🔍 Review Threats</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔════════════════════════════════════════════════╗
+     ║  FOOTER                                        ║
+     ╚════════════════════════════════════════════════╝ -->
+<footer id="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:1rem">
+          <div class="brand-icon" aria-hidden="true">🛡️</div>
+          <span>CyberShield</span>
+        </div>
+        <p>Empowering individuals and organisations with the knowledge to defend against modern cyber threats. Stay informed, stay protected.</p>
+      </div>
+
+      <!-- Resources -->
+      <div class="footer-col">
+        <p class="footer-col-title">Resources</p>
+        <ul role="list">
+          <li><a href="#threats">Threat Library</a></li>
+          <li><a href="#myths">Myths vs Facts</a></li>
+          <li><a href="#practices">Best Practices</a></li>
+          <li><a href="#checklist">Security Checklist</a></li>
+        </ul>
+      </div>
+
+      <!-- Tools -->
+      <div class="footer-col">
+        <p class="footer-col-title">Useful Tools</p>
+        <ul role="list">
+          <li><a href="https://haveibeenpwned.com" target="_blank" rel="noopener noreferrer">Have I Been Pwned</a></li>
+          <li><a href="https://www.virustotal.com" target="_blank" rel="noopener noreferrer">VirusTotal</a></li>
+          <li><a href="https://bitwarden.com" target="_blank" rel="noopener noreferrer">Bitwarden (Free)</a></li>
+          <li><a href="https://www.shodan.io" target="_blank" rel="noopener noreferrer">Shodan</a></li>
+        </ul>
+      </div>
+
+      <!-- Learn More -->
+      <div class="footer-col">
+        <p class="footer-col-title">Learn More</p>
+        <ul role="list">
+          <li><a href="https://www.cisa.gov/cybersecurity" target="_blank" rel="noopener noreferrer">CISA Resources</a></li>
+          <li><a href="https://www.ncsc.gov.uk" target="_blank" rel="noopener noreferrer">NCSC UK</a></li>
+          <li><a href="https://staysafeonline.org" target="_blank" rel="noopener noreferrer">Stay Safe Online</a></li>
+          <li><a href="https://owasp.org" target="_blank" rel="noopener noreferrer">OWASP</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 <span class="accent">CyberShield</span>. Built to make the web safer for everyone.</p>
+      <div class="social-links" aria-label="Social links">
+        <a href="#" class="social-link" aria-label="GitHub" title="GitHub">
+          <!-- GitHub SVG icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.03-.02-2.03-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.21.7.82.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Twitter/X" title="Twitter/X">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-link" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<!-- Script -->
+<script src="js/script.js"></script>
+</body>
+</html>
